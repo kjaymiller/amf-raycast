@@ -1,0 +1,96 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "all-my-favs",
+  "title": "All My Favs",
+  "description": "Save URLs to your self-hosted all-my-favs bookmark instance.",
+  "icon": "extension-icon.png",
+  "author": "kjaymiller",
+  "categories": ["Web", "Productivity"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "add-bookmark",
+      "title": "Add Bookmark",
+      "subtitle": "All My Favs",
+      "description": "Save a URL to your all-my-favs instance with optional title, tags, and notes.",
+      "mode": "view"
+    },
+    {
+      "name": "save-active-tab",
+      "title": "Save Active Tab",
+      "subtitle": "All My Favs",
+      "description": "Save the URL of the active browser tab to all-my-favs.",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "tags",
+          "placeholder": "tags (e.g. tech:python reading)",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "save-clipboard",
+      "title": "Save URL from Clipboard",
+      "subtitle": "All My Favs",
+      "description": "Read a URL from the clipboard and save it to all-my-favs.",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "tags",
+          "placeholder": "tags (e.g. tech:python reading)",
+          "type": "text",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "baseUrl",
+      "title": "Instance URL",
+      "description": "Base URL of your all-my-favs instance.",
+      "type": "textfield",
+      "required": false,
+      "default": "https://favs.kjaymiller.dev",
+      "placeholder": "https://favs.kjaymiller.dev"
+    },
+    {
+      "name": "apiKey",
+      "title": "API Key",
+      "description": "API key sent as a Bearer token. Manage it in your all-my-favs config.",
+      "type": "password",
+      "required": true,
+      "placeholder": "your api key"
+    },
+    {
+      "name": "defaultTags",
+      "title": "Default Tags",
+      "description": "Comma- or space-separated tags applied to every new bookmark (e.g. inbox tech:python).",
+      "type": "textfield",
+      "required": false,
+      "default": "",
+      "placeholder": "inbox"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.83.0",
+    "@raycast/utils": "^1.17.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "^22.0.0",
+    "@types/react": "19.0.10",
+    "eslint": "^8.57.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
