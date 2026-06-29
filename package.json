@@ -53,8 +53,8 @@
       "description": "Base URL of your all-my-favs instance.",
       "type": "textfield",
       "required": false,
-      "default": "https://favs.kjaymiller.dev",
-      "placeholder": "https://favs.kjaymiller.dev"
+      "default": "https://all-my-favs.example.com",
+      "placeholder": "https://all-my-favs.example.com"
     },
     {
       "name": "apiKey",
